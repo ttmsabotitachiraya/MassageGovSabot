@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อัปโหลดข้อมูล - รพ.สระโบสถ์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>รพ.สระโบสถ์</h2>
+                <span>นวดแผนไทย</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">📅 ตารางนัดหมาย</a>
+                <a href="dashboard.html" class="nav-link">📊 แดชบอร์ด</a>
+                <a href="add-staff.html" class="nav-link protected-link">👤 เพิ่มพนักงาน</a>
+                <a href="upload.html" class="nav-link active protected-link">📤 อัปโหลด CSV</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-box">
+                <h1>อัปโหลดข้อมูลการใช้บริการ (CSV)</h1>
+                <p>ระบบจะดึงข้อมูลเฉพาะคอลัมน์วันที่และเลขบัตรประชาชนเพื่อนำไปบันทึก</p>
+
+                <div class="form-group">
+                    <label for="csv-file">เลือกไฟล์ CSV ของคุณ</label>
+                    <input type="file" id="csv-file" accept=".csv">
+                </div>
+
+                <div id="mapping-section" style="display: none;">
+                    <h2>กรุณาจับคู่คอลัมน์</h2>
+                    <p>เลือกหัวคอลัมน์จากไฟล์ของคุณที่ตรงกับข้อมูลที่ระบบต้องการ</p>
+                    <div class="mapping-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="date-column">คอลัมน์ "วันที่รับบริการ"</label>
+                            <select id="date-column" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="citizen-id-column">คอลัมน์ "เลขบัตรประชาชน"</label>
+                            <select id="citizen-id-column" required></select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="upload-btn" class="btn btn-primary" disabled>อัปโหลดข้อมูล</button>
+                <div id="status-message" class="form-message"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="config.js"></script>
+    <script src="upload.js"></script>
+    <script src="auth-guard.js"></script>
+</body>
+</html>

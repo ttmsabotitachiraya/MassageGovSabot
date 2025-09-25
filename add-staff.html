@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มพนักงาน - รพ.สระโบสถ์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>รพ.สระโบสถ์</h2>
+                <span>นวดแผนไทย</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">📅 ตารางนัดหมาย</a>
+                <a href="dashboard.html" class="nav-link">📊 แดชบอร์ด</a>
+                <a href="add-staff.html" class="nav-link active protected-link">👤 เพิ่มพนักงาน</a>
+                <a href="upload.html" class="nav-link protected-link">📤 อัปโหลด CSV</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-box">
+                <h1>เพิ่มข้อมูลพนักงานใหม่</h1>
+                <p>กรอกข้อมูลพนักงานเพื่อเพิ่มเข้าสู่ระบบ</p>
+
+                <form id="add-staff-form">
+                    <div class="form-group">
+                        <label for="full_name">ชื่อ-นามสกุล</label>
+                        <input type="text" id="full_name" name="full_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="citizen_id">เลขบัตรประชาชน (13 หลัก ไม่ต้องใส่ขีด)</label>
+                        <input type="text" id="citizen_id" name="citizen_id" required pattern="\d{13}" maxlength="13" title="กรุณากรอกเลข 13 หลัก">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">แผนก</label>
+                        <select id="department" name="department" required>
+                            <option value="" disabled selected>-- กรุณาเลือกแผนก --</option>
+                            <option value="แพทย์และกลุ่มการพยาบาล ">แพทย์และกลุ่มการพยาบาล </option>
+                            <option value="บริหารทั่วไป">บริหารทั่วไป</option>
+                            <option value="เภสัชกรรมและคุ้มครองผู้บริโภค">เภสัชกรรมและคุ้มครองผู้บริโภค</option>
+                            <option value="ทันตกรรม">ทันตกรรม</option>
+                            <option value="ประกันสุขภาพ ยุทธศาสตร์และสารสนเทศทางการแพทย์">ประกันสุขภาพ ยุทธศาสตร์และสารสนเทศทางการแพทย์</option>
+                            <option value="กลุ่มงานสุขภาพดิจิทัล">กลุ่มงานสุขภาพดิจิทัล</option>
+                            <option value="บริการด้านปฐมภูมิและองค์รวม ">บริการด้านปฐมภูมิและองค์รวม </option>
+                            <option value="กลุ่มงานจิตเวชและยาเสพติด">กลุ่มงานจิตเวชและยาเสพติด</option>
+                            <option value="เวชกรรมฟื้นฟู ">เวชกรรมฟื้นฟู</option>
+                            <option value="เทคนิคการแพทย์">เทคนิคการแพทย์</option>
+                            <option value="การแพทย์แผนไทยและการแพทย์ทางเลือก">การแพทย์แผนไทยและการแพทย์ทางเลือก</option>
+                            <option value="กลุ่มงานรังสีวิทยา">กลุ่มงานรังสีวิทยา</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกข้อมูล</button>
+                </form>
+
+                <div id="form-message" class="form-message"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="add-staff.js"></script>
+    <script src="auth-guard.js"></script>
+</body>
+</html>

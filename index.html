@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตารางนัดหมาย - รพ.สระโบสถ์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>รพ.สระโบสถ์</h2>
+                <span>นวดแผนไทย</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link active">📅 ตารางนัดหมาย</a>
+                <a href="dashboard.html" class="nav-link">📊 แดชบอร์ด</a>
+                <a href="add-staff.html" class="nav-link protected-link">👤 เพิ่มพนักงาน</a>
+                <a href="upload.html" class="nav-link protected-link">📤 อัปโหลด CSV</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-box">
+                <h1>ตารางนัดหมายนวดแผนไทย</h1>
+                
+                <div class="controls-group">
+                    <button id="btn-current-month" class="btn btn-primary">เดือนปัจจุบัน</button>
+                    <button id="btn-next-month" class="btn btn-primary">เดือนถัดไป</button>
+                </div>
+
+                <h2 id="table-header"></h2>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>วันที่</th>
+                                <th>เวลา</th>
+                                <th>แผนก</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointment-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="auth-guard.js"></script>
+</body>
+</html>

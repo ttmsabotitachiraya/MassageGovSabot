@@ -1,0 +1,10 @@
+# Supabase config file
+# This file is generated during the build process on Vercel
+config.js
+
+# Node.js dependencies (เผื่อไว้ในอนาคต)
+node_modules/
+
+# Environment file example
+.env
+.env.local

@@ -1,0 +1,572 @@
+/* ========== MODERN, CLEAN & PROFESSIONAL THEME ========== */
+
+/* --- 1. Import Font & Define CSS Variables (New Theme) --- */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+:root {
+    /* A calmer, more professional color palette */
+    --primary-color: #00897B;      /* Teal Green - สื่อถึงสุขภาพและความน่าเชื่อถือ */
+    --accent-color: #3B82F6;       /* Modern Blue - สำหรับปุ่มและจุดเน้น */
+    --surface-color: #ffffff;
+    --background-color: #F8F9FA;   /* Light Gray - พื้นหลังสะอาดตา */
+    --sidebar-bg: #FFFFFF;
+    --text-primary: #1E293B;       /* Dark Slate - สีข้อความหลัก อ่านง่าย */
+    --text-secondary: #64748B;     /* Medium Slate - สีข้อความรอง */
+    --border-color: #E2E8F0;
+    --success-color: #16A34A;
+    --info-color: #0EA5E9;
+    --star-color: #FBBF24; /* Amber */
+    --warning-color: #F43F5E;
+    
+    /* Effects & Dimensions */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --transition-speed: 0.2s ease-in-out;
+}
+
+/* --- 2. General Reset & Body Styles --- */
+html {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* --- 3. App Layout --- */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    padding: 2rem 1rem;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: width var(--transition-speed);
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+}
+
+.content-box {
+    background-color: var(--surface-color);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+/* --- 4. Sidebar Styles --- */
+.sidebar-header {
+    margin-bottom: 2.5rem;
+    padding: 0 1rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+.sidebar-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+.sidebar-header span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all var(--transition-speed);
+}
+
+.sidebar-nav .nav-link:hover {
+    background-color: #F1F5F9; /* Light Slate */
+    color: var(--primary-color);
+}
+
+.sidebar-nav .nav-link.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: var(--shadow-md);
+}
+
+/* --- 5. Typography in Main Content --- */
+h1, h2 {
+    color: var(--text-primary);
+    margin-top: 0;
+    font-weight: 600;
+    line-height: 1.3;
+}
+h1 { 
+    font-size: 2rem; 
+    margin-bottom: 0.5rem;
+}
+p { 
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    max-width: 65ch; /* Improves readability */
+}
+h2 { 
+    font-size: 1.5rem; 
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+}
+
+/* --- 6. Buttons & Controls (REVISED FOR BETTER SELECTS) --- */
+.controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem; /* เพิ่มระยะห่างระหว่างกลุ่ม */
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding: 1rem 1.5rem;
+    background-color: #F8F9FA;
+    border-radius: var(--border-radius-lg); /* ทำให้ขอบมนขึ้น */
+    border: 1px solid var(--border-color);
+}
+
+/* **เพิ่ม** สไตล์สำหรับกลุ่ม control */
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* **ปรับปรุง** สไตล์ของ label */
+.controls-group label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* **เพิ่ม** สไตล์สำหรับกล่อง select โดยเฉพาะ */
+.controls-group select {
+    /* รีเซ็ตหน้าตาเดิมของ browser */
+    -webkit-appearance: none;
+    appearance: none;
+
+    /* ดีไซน์ใหม่ */
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.6rem 2.5rem 0.6rem 1rem; /* เพิ่มที่ว่างด้านขวาสำหรับลูกศร */
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-speed);
+
+    /* ใส่ลูกศรที่เราออกแบบเองเข้าไป */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748B' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25em 1.25em;
+}
+.controls-group select:hover {
+    border-color: #CBD5E1; /* Slate 300 */
+}
+.controls-group select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+
+/* สไตล์ของปุ่ม (คงเดิม) */
+.btn {
+    font-family: 'Kanit', sans-serif;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all var(--transition-speed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    /* **เพิ่ม** ให้ปุ่มยืดหยุ่นใน layout มือถือ */
+    flex-grow: 1; 
+}
+@media (min-width: 768px) {
+    .btn {
+        flex-grow: 0; /* กลับเป็นปกติในจอใหญ่ */
+    }
+}
+.btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: var(--shadow-md);
+}
+.btn:disabled {
+    background-color: #E2E8F0;
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+.btn-primary { background-color: var(--primary-color); color: #ffffff; }
+.btn-primary:hover { background-color: #00695C; }
+.btn-info { background-color: var(--info-color); color: #ffffff; }
+.btn-info:hover { background-color: #039BE5; }
+
+
+/* --- 7. Table Styles --- */
+.table-wrapper { 
+    overflow-x: auto; 
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    font-size: 0.95rem;
+}
+th, td { 
+    padding: 1rem 1.25rem; 
+    text-align: left; 
+    border-bottom: 1px solid var(--border-color); 
+}
+thead th { 
+    background-color: #F8F9FA;
+    font-weight: 600; 
+    color: var(--text-primary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+tbody tr {
+    transition: background-color var(--transition-speed);
+}
+tbody tr:last-child td {
+    border-bottom: none;
+}
+tbody tr:nth-child(even) {
+    background-color: #F8F9FA;
+}
+tbody tr:hover { 
+    background-color: #E0F2F1; /* Light Teal */
+}
+
+/* --- 8. Form Styles --- */
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { 
+    display: block; 
+    margin-bottom: 0.5rem; 
+    font-weight: 500; 
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+    font-family: 'Kanit', sans-serif;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    background-color: #FFF;
+}
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.form-message { 
+    margin-top: 1.5rem; 
+    padding: 1rem; 
+    border-radius: var(--border-radius-md); 
+    display: none; 
+    font-weight: 500;
+}
+.form-message.success { 
+    background-color: #F0FDF4; /* Light Green */
+    color: var(--success-color); 
+    border: 1px solid #A7F3D0;
+    display: block; 
+}
+.form-message.error { 
+    background-color: #FEF2F2; /* Light Red */
+    color: #DC2626; 
+    border: 1px solid #FECACA;
+    display: block; 
+}
+
+/* --- 9. NEW Dashboard Stat Card Styles --- */
+#dashboard-progress-bars {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-card {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    position: relative;
+    overflow: hidden; /* สำคัญมากสำหรับดีไซน์ดาวใหม่ */
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+.department-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    flex-grow: 1;
+    padding-right: 0.5rem;
+}
+.usage-stats {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: #F1F5F9;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: #E2E8F0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    /* **แก้ไข** สีพื้นฐานคือสีแดง */
+    background-color: var(--warning-color);
+    border-radius: 5px;
+    transition: width 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.5s ease;
+}
+
+/* **แก้ไข** ถ้าครบโควต้า (หรือเกิน) ให้เป็นสีเขียว */
+.progress-fill.completed {
+    background-color: var(--success-color);
+}
+/* **ลบ** .progress-fill.over-quota ที่ไม่ใช้ออกไป */
+
+
+/* --- ดีไซน์ดาวแบบใหม่ให้โดดเด่น --- */
+.star-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--star-color);
+    /* สร้างรูปทรงแบบ Tab ที่มุม */
+    border-bottom-left-radius: 44px;
+    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.15);
+    
+    /* จัดตำแหน่งดาว ★ ให้อยู่ตรงกลาง Tab */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 8px 8px; /* ขยับตำแหน่งเล็กน้อยให้สวยงาม */
+
+    /* สไตล์ของดาว ★ */
+    color: white;
+    font-size: 1.5rem;
+    line-height: 1;
+
+    /* Animation */
+    opacity: 0;
+    transform: scale(0.8);
+    transform-origin: top right;
+    animation: pop-in-corner 0.4s 0.5s forwards cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+@keyframes pop-in-corner {
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* --- 10. Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .sidebar { width: 220px; }
+    .main-content { padding: 2rem; }
+}
+
+@media (max-width: 768px) {
+    .app-wrapper { flex-direction: column; }
+    .sidebar { 
+        width: 100%; 
+        height: auto; 
+        border-right: none; 
+        border-bottom: 1px solid var(--border-color); 
+        padding: 1rem;
+    }
+    .sidebar-header { 
+        text-align: left;
+        padding: 0;
+        border-bottom: none;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .sidebar-nav { 
+        flex-direction: row; 
+        justify-content: flex-start;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    .nav-link {
+        flex-shrink: 0; /* ป้องกันการหดตัว */
+    }
+    .main-content { padding: 1.5rem; }
+    .content-box { padding: 1.5rem; }
+    h1 { font-size: 1.75rem; }
+    .controls-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    /* Responsive Table Styles */
+    table thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    table tr {
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+    table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    table td:last-child { border-bottom: none; }
+    table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1.25rem;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+}
+
+/* --- 11. Password Modal Styles --- */
+/* (คงโค้ดเดิมไว้ แต่ปรับสีและเงาให้เข้ากับธีมใหม่) */
+.password-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(30, 41, 59, 0.6); /* Darker Slate with transparency */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+.password-modal-overlay.modal-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+.password-modal-box {
+    background-color: var(--surface-color);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+.password-modal-overlay.modal-hidden .password-modal-box {
+    transform: scale(0.95);
+}
+.password-modal-box h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+.password-modal-box p {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+.password-error-msg {
+    color: #DC2626;
+    font-size: 0.9rem;
+    height: 1.2rem;
+    display: block;
+    margin-top: 0.25rem;
+}
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+.btn.btn-secondary {
+    background-color: #F1F5F9;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+.btn.btn-secondary:hover {
+    background-color: #E2E8F0;
+}

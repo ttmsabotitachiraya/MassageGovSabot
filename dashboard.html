@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แดชบอร์ด - รพ.สระโบสถ์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>รพ.สระโบสถ์</h2>
+                <span>นวดแผนไทย</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">📅 ตารางนัดหมาย</a>
+                <a href="dashboard.html" class="nav-link active">📊 แดชบอร์ด</a>
+                <a href="add-staff.html" class="nav-link protected-link">👤 เพิ่มพนักงาน</a>
+                <a href="upload.html" class="nav-link protected-link">📤 อัปโหลด CSV</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-box">
+                <h1>แดชบอร์ดสรุปการใช้บริการ</h1>
+                <div class="controls-group">
+                    <label for="month-select">เลือกเดือน:</label>
+                    <select id="month-select"></select>
+                    <label for="year-select">เลือกปี พ.ศ.:</label>
+                    <select id="year-select"></select>
+                    <button id="view-report-btn" class="btn btn-info">แสดงรายงาน</button>
+                </div>
+                
+                <div id="dashboard-progress-bars">
+                    <!-- Thermometer graphs will be rendered here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="auth-guard.js"></script>
+</body>
+</html>
