@@ -27,10 +27,14 @@
             <div class="content-box">
                 <h1>ตารางนัดหมายนวดแผนไทย</h1>
                 
+                <!-- ▼▼▼ ส่วนที่แก้ไข: เปลี่ยนจากปุ่มเป็น Dropdown ▼▼▼ -->
                 <div class="controls-group">
-                    <button id="btn-current-month" class="btn btn-primary">เดือนปัจจุบัน</button>
-                    <button id="btn-next-month" class="btn btn-primary">เดือนถัดไป</button>
+                    <div class="control-item">
+                        <label for="month-selector">เลือกเดือน:</label>
+                        <select id="month-selector"></select>
+                    </div>
                 </div>
+                <!-- ▲▲▲ จบส่วนที่แก้ไข ▲▲▲ -->
 
                 <h2 id="table-header"></h2>
                 

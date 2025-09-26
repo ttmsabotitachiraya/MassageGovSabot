@@ -1,34 +1,78 @@
 // --- Element References ---
 const tbody = document.getElementById('appointment-tbody');
 const tableHeader = document.getElementById('table-header');
-const btnCurrentMonth = document.getElementById('btn-current-month');
-const btnNextMonth = document.getElementById('btn-next-month');
+const monthSelector = document.getElementById('month-selector');
+
+const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
 
 // --- Functions ---
-async function fetchAndDisplayAppointments(year, month) { // month is 0-11
+
+/**
+ * สร้างตัวเลือกเดือนปัจจุบันและเดือนถัดไปใน Dropdown
+ */
+function populateMonthSelector() {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const currentMonthIndex = today.getMonth(); // 0-11
+
+    // เดือนปัจจุบัน
+    const currentOption = document.createElement('option');
+    currentOption.value = `${currentYear}-${currentMonthIndex}`; 
+    currentOption.textContent = `${monthNames[currentMonthIndex]} ${currentYear + 543}`;
+    monthSelector.appendChild(currentOption);
+
+    // เดือนถัดไป
+    const nextMonthDate = new Date(currentYear, currentMonthIndex + 1, 1);
+    const nextMonthYear = nextMonthDate.getFullYear();
+    const nextMonthIndex = nextMonthDate.getMonth(); // 0-11
+
+    const nextOption = document.createElement('option');
+    nextOption.value = `${nextMonthYear}-${nextMonthIndex}`;
+    nextOption.textContent = `${monthNames[nextMonthIndex]} ${nextMonthYear + 543}`;
+    monthSelector.appendChild(nextOption);
+}
+
+
+/**
+ * ดึงข้อมูลและแสดงผลนัดหมายตามเดือนที่เลือก
+ * @param {string} yearMonthValue - ค่าจาก dropdown e.g., "2024-5"
+ */
+async function fetchAndDisplayAppointments(yearMonthValue) {
     tbody.innerHTML = '<tr><td colspan="3">กำลังโหลดข้อมูล...</td></tr>';
     
-    const monthNames = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
-    tableHeader.textContent = `ตารางเดือน ${monthNames[month]} ${year + 543}`;
+    const [year, monthIndex] = yearMonthValue.split('-').map(Number);
 
-    // ▼▼▼ จุดที่แก้ไข ▼▼▼
-    // คำนวณวันแรกของเดือนปัจจุบัน
-    const firstDay = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+    tableHeader.textContent = `ตารางเดือน ${monthNames[monthIndex]} ${year + 543}`;
 
-    // คำนวณวันแรกของเดือนถัดไปโดยไม่ใช้ new Date() เพื่อหลีกเลี่ยงปัญหา Timezone
-    let nextMonthYear = year;
-    let nextMonthIndex = month + 1;
-    if (nextMonthIndex > 11) { // กรณีที่เป็นเดือนธันวาคม
-        nextMonthIndex = 0;   // เดือนถัดไปคือมกราคม (index 0)
-        nextMonthYear = year + 1; // และเป็นปีถัดไป
+    const today = new Date();
+    let firstDayForQuery;
+
+    // ตรวจสอบว่าเป็นเดือนปัจจุบันหรือไม่
+    if (year === today.getFullYear() && monthIndex === today.getMonth()) {
+        // ▼▼▼ จุดที่แก้ไข (สำคัญมาก) ▼▼▼
+        // สร้างสตริงวันที่ YYYY-MM-DD ขึ้นมาเองโดยตรงจากค่าปี, เดือน, และวันที่ของเครื่องผู้ใช้
+        // เพื่อหลีกเลี่ยงปัญหา Timezone จาก .toISOString()
+        const yearForQuery = today.getFullYear();
+        const monthForQuery = String(today.getMonth() + 1).padStart(2, '0'); // +1 เพราะ getMonth() เป็น 0-11
+        const dayForQuery = String(today.getDate()).padStart(2, '0');
+        
+        firstDayForQuery = `${yearForQuery}-${monthForQuery}-${dayForQuery}`;
+        // ▲▲▲ จบส่วนที่แก้ไข ▲▲▲
+
+    } else {
+        // ถ้าเป็นเดือนอื่น (เดือนถัดไป), ให้เริ่มดึงข้อมูลตั้งแต่วันที่ 1
+        firstDayForQuery = `${year}-${String(monthIndex + 1).padStart(2, '0')}-01`;
     }
-    const nextMonthFirstDay = `${nextMonthYear}-${String(nextMonthIndex + 1).padStart(2, '0')}-01`;
-    // ▲▲▲ จบส่วนที่แก้ไข ▲▲▲
+
+    // คำนวณวันแรกของเดือนถัดไป (สำหรับเป็นขอบเขตบนของการ query)
+    const nextMonthDate = new Date(year, monthIndex + 1, 1);
+    const nextMonthFirstDay = `${nextMonthDate.getFullYear()}-${String(nextMonthDate.getMonth() + 1).padStart(2, '0')}-01`;
+
 
     const { data, error } = await supabaseClient
         .from('MassageGovSabot_appointments')
         .select('*')
-        .gte('service_date', firstDay)
+        .gte('service_date', firstDayForQuery)
         .lt('service_date', nextMonthFirstDay)
         .order('service_date', { ascending: true })
         .order('service_time', { ascending: true });
@@ -40,17 +84,15 @@ async function fetchAndDisplayAppointments(year, month) { // month is 0-11
     }
 
     if (data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="3">ไม่มีข้อมูลนัดหมายสำหรับเดือนนี้</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="3">ไม่มีข้อมูลนัดหมายในช่วงเวลานี้</td></tr>';
         return;
     }
 
-    tbody.innerHTML = ''; // Clear loading message
+    tbody.innerHTML = '';
     data.forEach(appt => {
         const row = document.createElement('tr');
-        // การแปลงวันที่แบบนี้อาจมีปัญหา Timezone ได้เช่นกัน
-        // แต่เนื่องจากเราไม่ใช้เวลา แค่ต้องการ วัน/เดือน/ปี จึงมักจะไม่เกิดปัญหา
-        // หากต้องการความปลอดภัยสูงสุด ควรใช้การ split string แทน
-        const dateParts = appt.service_date.split('-'); // [YYYY, MM, DD]
+
+        const dateParts = appt.service_date.split('-');
         const displayYear = parseInt(dateParts[0]) + 543;
         const displayMonth = monthNames[parseInt(dateParts[1]) - 1];
         const displayDay = parseInt(dateParts[2]);
@@ -68,22 +110,13 @@ async function fetchAndDisplayAppointments(year, month) { // month is 0-11
 }
 
 // --- Event Listeners ---
-btnCurrentMonth.addEventListener('click', () => {
-    const today = new Date();
-    fetchAndDisplayAppointments(today.getFullYear(), today.getMonth());
+monthSelector.addEventListener('change', () => {
+    fetchAndDisplayAppointments(monthSelector.value);
 });
 
-btnNextMonth.addEventListener('click', () => {
-    const today = new Date();
-    // สร้าง object สำหรับเดือนปัจจุบันก่อน
-    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-    // เพิ่มเดือนเข้าไป 1 เดือน
-    currentMonth.setMonth(currentMonth.getMonth() + 1);
-    fetchAndDisplayAppointments(currentMonth.getFullYear(), currentMonth.getMonth());
-});
 
 // --- Initial Load ---
 document.addEventListener('DOMContentLoaded', () => {
-    const today = new Date();
-    fetchAndDisplayAppointments(today.getFullYear(), today.getMonth());
+    populateMonthSelector();
+    fetchAndDisplayAppointments(monthSelector.value);
 });
